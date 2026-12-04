@@ -25,7 +25,7 @@ deleted    = "[-$count ](bold red)"
 conflicted = "[~$count ](bold red)"
 
 [python]
-format = "[ ($virtualenv)]($style)"
+format = "[($virtualenv)]($style) "
 style = "bold yellow"
 
 [character]
