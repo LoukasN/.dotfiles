@@ -28,7 +28,14 @@ Scope {
             required property var modelData
             screen: modelData
 
-            visible: BarState.visible
+            property bool ready: false
+            visible: ready && BarState.visible
+
+            Timer {
+                interval: 500
+                running: true
+                onTriggered: panelWindow.ready = true
+            }
 
             anchors {
                 top: true
