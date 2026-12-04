@@ -12,4 +12,4 @@ singleton WallpaperService WallpaperService.qml
 singleton BluetoothService BluetoothService.qml
 singleton BarState BarState.qml
 singleton CpuFreqService CpuFreqService.qml
-singleton Clipboard Clipboard.qml
+singleton ClipboardService ClipboardService.qml
