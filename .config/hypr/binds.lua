@@ -61,7 +61,7 @@ hl.bind("SUPER + B", hl.dsp.exec_cmd("quickshell ipc call bluetoothMenu toggle")
 hl.bind("SUPER + SHIFT + DELETE", hl.dsp.exec_cmd("quickshell ipc call shutdownMenu toggle"))
 hl.bind("SUPER + W", hl.dsp.exec_cmd("quickshell ipc call wallpaperMenu toggle"))
 hl.bind("SUPER + SHIFT + W", hl.dsp.exec_cmd("bash ~/WindowsVM/cli-vm.sh"))
-hl.bind("SUPER + V", hl.dsp.exec_cmd("bash ~/.config/rofi/scripts/global/rofi-history-menu.sh"))
+hl.bind("SUPER + V", hl.dsp.exec_cmd("quickshell ipc call clipboardMenu toggle"))
 
 --[[
 __        ___           _                   

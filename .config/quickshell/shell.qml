@@ -9,6 +9,7 @@ import "./Services/"
 import "./NetworkMenu/"
 import "./WallpaperMenu/"
 import "./BluetoothMenu/"
+import "./ClipboardMenu/"
 
 Scope {
     NetworkMenu {
@@ -27,4 +28,5 @@ Scope {
     }
     NotificationMenu {}
     WallpaperMenu {}
+    ClipboardMenu {}
 }
