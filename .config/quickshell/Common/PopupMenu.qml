@@ -5,6 +5,7 @@ import "../Services/"
 
 PanelWindow {
     id: root
+    property bool centered: false
     visible: false
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
@@ -33,8 +34,9 @@ PanelWindow {
     }
 
     Rectangle {
-        anchors.top: parent.top
-        anchors.right: parent.right
+        anchors.centerIn: root.centered ? parent : undefined
+        anchors.top: root.centered ? undefined : parent.top
+        anchors.right: root.centered ? undefined : parent.right
         anchors.topMargin: {
             HyprlandService.fullscreenWindow;
             const isFullscreen = HyprlandService.isScreenFullscreen(root.screen);
