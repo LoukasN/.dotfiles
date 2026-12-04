@@ -3,7 +3,7 @@ hl.config({
 		gaps_in = 1,
 		gaps_out = 3,
 		border_size = 1,
-		col = { active_border = "#c5c9c5ff" },
+		col = { active_border = "#d79921" },
 		allow_tearing = false,
 		layout = "dwindle",
 	},

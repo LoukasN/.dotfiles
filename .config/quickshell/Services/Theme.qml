@@ -7,7 +7,7 @@ QtObject {
     readonly property color bg: "#000000"
     readonly property color barBg: "transparent"
     readonly property color accent: "#c5c9c5"
-    readonly property color specialAccent: "#ff5148"
+    readonly property color specialAccent: "#D79921"
     readonly property color hovered: "#1c1c1c"
     readonly property int radius: 4
 
@@ -18,6 +18,10 @@ QtObject {
     // Font options
     readonly property string font: "JetBrainsMono Nerd Font Propo"
     readonly property int fontSize: 15
+
+    // General options
+    readonly property int displayHeight: 1080
+    readonly property int displayWidth: 1920
 
     // Bar options
     readonly property int barHeight: 36
