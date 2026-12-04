@@ -20,6 +20,7 @@ return {
 			"javascript",
 			"python",
 			"markdown",
+			"typst",
 		}
 		local alreadyInstalled = require("nvim-treesitter").get_installed()
 		local parserToInstall = vim.iter(ensureInstalled)
