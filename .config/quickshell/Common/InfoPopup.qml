@@ -14,7 +14,7 @@ Item {
         width: root.width
         height: root.height
         hoverEnabled: true
-        onEntered: {
+        onPositionChanged: {
             const pos = root.mapToItem(null, 0, 0);
             popup.anchor.rect = Qt.rect(pos.x, pos.y + Theme.barHeight / 2.8, root.width, root.height);
             popup.visible = true;
