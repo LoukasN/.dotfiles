@@ -35,7 +35,6 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd("quickshell ipc call notifications toggle")
 hl.bind(
 	"SUPER + SPACE",
 	layout_bind({
-		dwindle = hl.dsp.window.float({ action = "toggle" }),
 		scrolling = hl.dsp.layout("consume_or_expel next"),
 	})
 )
@@ -43,6 +42,7 @@ hl.bind(
 hl.bind(
 	"SUPER + SHIFT + SPACE",
 	layout_bind({
+		dwindle = hl.dsp.window.float({ action = "toggle" }),
 		scrolling = hl.dsp.window.float({ action = "toggle" }),
 	})
 )
