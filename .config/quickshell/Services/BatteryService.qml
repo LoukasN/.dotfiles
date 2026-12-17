@@ -1,9 +1,10 @@
 pragma Singleton
 
 import QtQuick
+import Quickshell
 import Quickshell.Services.UPower
 
-Item {
+Singleton {
     id: root
 
     property string capacity: Math.round(device.percentage * 100)

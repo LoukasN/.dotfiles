@@ -1,10 +1,11 @@
 pragma Singleton
 
 import QtQuick
+import Quickshell
 import Quickshell.Bluetooth
 import qs.Services
 
-Item {
+Singleton {
     id: root
 
     readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter

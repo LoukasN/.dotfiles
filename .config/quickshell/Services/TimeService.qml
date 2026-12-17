@@ -1,18 +1,14 @@
 pragma Singleton
 
-import Quickshell
 import QtQuick
+import Quickshell
 
 Singleton {
     id: root
 
-    readonly property string time: {
-        Qt.formatDateTime(clock.date, "hh:mm:ss");
-    }
+    readonly property string time: Qt.formatDateTime(clock.date, "hh:mm:ss")
 
-    readonly property string date: {
-        Qt.formatDateTime(clock.date, "dd/MM/yyyy");
-    }
+    readonly property string date: Qt.formatDateTime(clock.date, "dd/MM/yyyy")
 
     SystemClock {
         id: clock

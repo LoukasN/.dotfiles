@@ -1,9 +1,10 @@
 pragma Singleton
 
 import QtQuick
+import Quickshell
 import Quickshell.Services.Pipewire
 
-Item {
+Singleton {
     id: root
 
     readonly property PwNode sink: Pipewire.defaultAudioSink
