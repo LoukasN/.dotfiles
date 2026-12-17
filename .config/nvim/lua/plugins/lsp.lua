@@ -61,7 +61,10 @@ return {
 			vim.lsp.config("tinymist", {
 				capabilities = capabilities,
 				offset_encoding = "utf-8",
-				formatterMode = "typstyle",
+				settings = {
+					formatterPrintWidth = 80,
+					formatterProseWrap = true,
+				},
 			})
 			vim.lsp.config("ts_ls", {
 				capabilities = capabilities,
