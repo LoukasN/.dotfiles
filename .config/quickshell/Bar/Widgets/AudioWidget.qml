@@ -21,7 +21,7 @@ Row {
             z: 1
             cursorShape: Qt.PointingHandCursor
             anchors.fill: parent
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            acceptedButtons: Qt.RightButton | Qt.MiddleButton
             onWheel: wheel => {
                 output.scrollAccum += wheel.angleDelta.y;
                 if (Math.abs(output.scrollAccum) >= 120) {
@@ -32,10 +32,10 @@ Row {
                 }
             }
             onClicked: mouse => {
-                if (mouse.button === Qt.LeftButton) {
+                if (mouse.button === Qt.RightButton) {
                     if (!pavuProc.running)
                         pavuProc.running = true;
-                } else {
+                } else if (mouse.button === Qt.MiddleButton){
                     AudioService.toggleOutputMute();
                 }
             }
@@ -60,12 +60,12 @@ Row {
             z: 1
             cursorShape: Qt.PointingHandCursor
             anchors.fill: parent
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            acceptedButtons: Qt.RightButton | Qt.MiddleButton
             onClicked: mouse => {
-                if (mouse.button === Qt.LeftButton) {
+                if (mouse.button === Qt.RightButton) {
                     if (!pavuInputProc.running)
                         pavuInputProc.running = true;
-                } else {
+                } else if (mouse.button === Qt.MiddleButton){
                     AudioService.toggleInputMute();
                 }
             }

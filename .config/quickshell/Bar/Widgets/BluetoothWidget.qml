@@ -55,13 +55,16 @@ Item {
     MouseArea {
         cursorShape: Qt.PointingHandCursor
         anchors.fill: parent
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         onClicked: mouse => {
             if (mouse.button === Qt.LeftButton) {
                 root.bluetoothMenu.toggle();
-            } else if (mouse.button === Qt.RightButton)
+            } else if (mouse.button === Qt.RightButton) {
                 if (!openManagerProc.running)
                     openManagerProc.running = true;
+            } else if (mouse.button === Qt.MiddleButton) {
+                BluetoothService.togglePower();
+            }
         }
     }
 
