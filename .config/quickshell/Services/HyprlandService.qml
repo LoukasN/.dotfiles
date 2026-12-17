@@ -1,13 +1,15 @@
 pragma Singleton
 
 import QtQuick
+import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 
-Item {
+Singleton {
     id: root
     property string activeWindowTitle: ""
-    property string keyboardLayout: ""
+    property var keyboardLayouts: []
+    property int layoutIndex: 0
     property bool fullscreenWindow: false
 
     function isScreenFullscreen(screen) {
@@ -17,11 +19,14 @@ Item {
 
     Process {
         id: layoutProc
-        command: ["sh", "-c", "hyprctl devices -j | grep 'active_keymap' | head -1 | awk -F '\"' '{print $4}'"]
+        command: ["sh", "-c", "hyprctl devices -j"]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {
-                root.keyboardLayout = this.text.trim();
+                const keyboards = JSON.parse(this.text).keyboards;
+                const keyboard = keyboards.find(k => k.main) ?? keyboards[0];
+                root.keyboardLayouts = keyboard.layout.split(",").map(s => s.trim());
+                root.layoutIndex = keyboard.active_layout_index ?? 0;
             }
         }
     }
@@ -45,8 +50,7 @@ Item {
             }
 
             if (event.name === "activelayout") {
-                const parts = event.data.split(",");
-                root.keyboardLayout = parts[parts.length - 1];
+                layoutProc.running = true;
             }
 
             if (event.name === "fullscreen") {

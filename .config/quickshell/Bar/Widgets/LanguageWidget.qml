@@ -2,16 +2,20 @@ import QtQuick
 import "../../Services/"
 
 Text {
-    text: {
-        const lang = HyprlandService.keyboardLayout.toLowerCase();
-        if (lang.includes("english"))
-            return "EN";
-        if (lang.includes("greek"))
-            return "GR";
-        return "";
-    }
+    text: (HyprlandService.keyboardLayouts[HyprlandService.layoutIndex] ?? "").toUpperCase()
     color: Theme.fg
     font.family: Theme.font
     font.pixelSize: Theme.fontSize
     font.weight: Font.Bold
+
+    MouseArea {
+        cursorShape: Qt.PointingHandCursor
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) {
+                console.log(HyprlandService.keyboardLayout);
+            }
+        }
+    }
 }
