@@ -51,3 +51,9 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+
+-- Applications
+hl.env("TERMINAL", "kitty")
+hl.env("EDITOR", "nvim")
+hl.env("VISUAL", "nvim")
+hl.env("SUDO_EDITOR", "nvim")
