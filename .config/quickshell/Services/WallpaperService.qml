@@ -3,10 +3,11 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../Settings/"
 
 Singleton {
     id: root
-    readonly property string wallpaperDir: Quickshell.env("HOME") + "/Pictures/wallpapers/"
+    readonly property string wallpaperDir: Quickshell.env("HOME") + Wallpapers.dirPath
     readonly property string statePath: Quickshell.statePath("wallpaper-state.json")
 
     property var wallpapers: []

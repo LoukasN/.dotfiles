@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import "../Services/"
+import "../Settings/"
 
 PanelWindow {
     id: root
@@ -41,16 +42,16 @@ PanelWindow {
                 HyprlandService.fullscreenWindow;
                 const isFullscreen = HyprlandService.isScreenFullscreen(root.screen);
                 if (!BarState.visible || isFullscreen) {
-                    Theme.topMargin;
+                    Bar.topMargin;
                 } else if (BarState.visible) {
-                    Theme.topMargin + Theme.barHeight * 1.1;
+                    Bar.topMargin + Bar.barHeight * 1.1;
                 }
             }
-            anchors.rightMargin: Theme.rightMargin
-            implicitWidth: Theme.notificationWidth
+            anchors.rightMargin: Bar.rightMargin
+            implicitWidth: Notifications.notificationWidth
             implicitHeight: Math.min(root.height / 2, Math.max(105, row.implicitHeight + listView.contentHeight + 20))
-            radius: Theme.radius
-            color: Theme.bg
+            radius: Appearance.radius
+            color: Colors.bg
 
             MouseArea {
                 anchors.fill: parent
@@ -59,26 +60,26 @@ PanelWindow {
             ColumnLayout {
                 id: column
                 anchors.fill: parent
-                anchors.margins: Theme.barPadding
-                spacing: Theme.widgetSpacing
+                anchors.margins: Bar.barPadding
+                spacing: Bar.widgetSpacing
 
                 RowLayout {
                     id: row
                     Layout.fillWidth: true
                     Text {
                         text: "Notifications"
-                        color: Theme.accent
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fontSize + 2
+                        color: Colors.accent
+                        font.family: Appearance.font
+                        font.pixelSize: Appearance.fontSize + 2
                         font.bold: true
                         Layout.fillWidth: true
                     }
                     Text {
                         visible: NotificationService.history.length > 0
                         text: "Clear all"
-                        color: Theme.fg
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fontSize
+                        color: Colors.fg
+                        font.family: Appearance.font
+                        font.pixelSize: Appearance.fontSize
 
                         MouseArea {
                             anchors.fill: parent
@@ -92,7 +93,7 @@ PanelWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
-                    spacing: Theme.widgetSpacing
+                    spacing: Bar.widgetSpacing
                     model: NotificationService.history
 
                     delegate: NotificationCard {
@@ -104,9 +105,9 @@ PanelWindow {
                         anchors.centerIn: parent
                         visible: NotificationService.history.length === 0
                         text: "No notifications"
-                        color: Theme.fg
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fontSize
+                        color: Colors.fg
+                        font.family: Appearance.font
+                        font.pixelSize: Appearance.fontSize
                     }
                 }
             }

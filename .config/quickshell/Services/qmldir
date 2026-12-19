@@ -1,5 +1,4 @@
 module Services
-singleton Theme Theme.qml
 singleton TimeService TimeService.qml
 singleton HyprlandService HyprlandService.qml
 singleton BatteryService BatteryService.qml

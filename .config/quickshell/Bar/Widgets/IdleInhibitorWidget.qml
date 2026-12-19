@@ -1,10 +1,11 @@
 import QtQuick
 import "../../Services/"
+import "../../Settings/"
 
 Item {
     id: root
-    implicitWidth: Theme.buttonWidth
-    implicitHeight: Theme.barHeight
+    implicitWidth: Bar.buttonWidth
+    implicitHeight: Bar.barHeight
 
     property bool active: false
     signal toggled
@@ -12,9 +13,9 @@ Item {
     Text {
         anchors.centerIn: parent
         text: root.active ? "" : ""
-        color: Theme.fg
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+        color: Colors.fg
+        font.family: Appearance.font
+        font.pixelSize: Appearance.fontSize
         font.weight: Font.Bold
     }
 

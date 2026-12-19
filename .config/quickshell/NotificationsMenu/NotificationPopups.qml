@@ -3,6 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import "../Services/"
+import "../Settings/"
 
 Variants {
     id: variantsRoot
@@ -25,22 +26,22 @@ Variants {
         margins {
             top: {
                 if (!BarState.visible || BarState.fullscreenWindow) {
-                    Theme.topMargin;
+                    Bar.topMargin;
                 } else if (BarState.visible) {
-                    Theme.topMargin + Theme.barHeight * 1.1;
+                    Bar.topMargin + Bar.barHeight * 1.1;
                 }
             }
-            right: Theme.rightMargin
+            right: Bar.rightMargin
         }
 
-        implicitWidth: Theme.notificationWidth
+        implicitWidth: Notifications.notificationWidth
         implicitHeight: Math.max(1, column.implicitHeight)
         exclusionMode: ExclusionMode.Ignore
 
         ColumnLayout {
             id: column
             width: parent.width
-            spacing: Theme.widgetSpacing
+            spacing: Bar.widgetSpacing
 
             Repeater {
                 model: variantsRoot.notifications

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../../Services/"
+import "../../Settings/"
 import "../../Common/"
 
 Item {
@@ -35,9 +36,9 @@ Item {
     Text {
         id: network
         text: root.text
-        color: NetworkService.networkState === "disconnected" ? Theme.critical : Theme.fg
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+        color: NetworkService.networkState === "disconnected" ? Colors.critical : Colors.fg
+        font.family: Appearance.font
+        font.pixelSize: Appearance.fontSize
         font.weight: Font.Bold
     }
 

@@ -2,7 +2,7 @@ import Quickshell.Services.Notifications as QsNotifications
 import QtQuick
 import QtQuick.Layouts
 
-import "../Services/"
+import "../Settings/"
 
 Rectangle {
     id: card
@@ -10,10 +10,10 @@ Rectangle {
     property bool isHistory: false
     signal removeRequested
     Layout.fillWidth: true
-    implicitHeight: layout.implicitHeight + Theme.barPadding * 2
-    color: Theme.bg
-    border.color: modelData.urgency === QsNotifications.NotificationUrgency.Critical ? Theme.critical : Theme.accent
-    radius: Theme.radius
+    implicitHeight: layout.implicitHeight + Bar.barPadding * 2
+    color: Colors.bg
+    border.color: modelData.urgency === QsNotifications.NotificationUrgency.Critical ? Colors.critical : Colors.accent
+    radius: Appearance.radius
 
     MouseArea {
         anchors.fill: parent
@@ -38,7 +38,7 @@ Rectangle {
             if (timeout > 0)
                 card.modelData.expireTimeout;
             else
-                Theme.defaultNotificationTimeout;
+                Notifications.defaultNotificationTimeout;
         }
         onTriggered: card.modelData.dismiss()
     }
@@ -50,7 +50,7 @@ Rectangle {
             if (timeout > 0)
                 card.modelData.expireTimeout;
             else
-                Theme.defaultNotificationTimeoutUrgent;
+                Notifications.defaultNotificationTimeoutUrgent;
         }
         onTriggered: card.modelData.dismiss()
     }
@@ -60,12 +60,12 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: Theme.barPadding
-        spacing: Theme.widgetSpacing
+        anchors.margins: Bar.barPadding
+        spacing: Bar.widgetSpacing
 
         Image {
-            Layout.preferredHeight: Theme.notificationIconSize
-            Layout.preferredWidth: Theme.notificationIconSize
+            Layout.preferredHeight: Notifications.notificationIconSize
+            Layout.preferredWidth: Notifications.notificationIconSize
             Layout.alignment: Qt.AlignHCenter
             fillMode: Image.PreserveAspectFit
             visible: source.toString() !== ""
@@ -74,13 +74,13 @@ Rectangle {
 
         ColumnLayout {
             Layout.fillWidth: true
-            spacing: Theme.widgetSpacing
+            spacing: Bar.widgetSpacing
             Text {
                 Layout.fillWidth: true
                 text: card.modelData.summary
-                color: Theme.accent
-                font.family: Theme.font
-                font.pixelSize: Theme.fontSize + 1
+                color: Colors.accent
+                font.family: Appearance.font
+                font.pixelSize: Appearance.fontSize + 1
                 font.bold: true
                 elide: Text.ElideRight
             }
@@ -89,9 +89,9 @@ Rectangle {
                 Layout.fillWidth: true
                 visible: text !== ""
                 text: card.modelData.body
-                color: Theme.fg
-                font.family: Theme.font
-                font.pixelSize: Theme.fontSize
+                color: Colors.fg
+                font.family: Appearance.font
+                font.pixelSize: Appearance.fontSize
                 wrapMode: Text.WordWrap
             }
         }

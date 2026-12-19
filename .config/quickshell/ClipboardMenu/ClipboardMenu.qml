@@ -1,10 +1,12 @@
 pragma ComponentBehavior: Bound
 
+import Quickshell
 import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import "../Common/"
 import "../Services/"
+import "../Settings/"
 
 PopupMenu {
     id: menu
@@ -26,18 +28,18 @@ PopupMenu {
 
     ColumnLayout {
         anchors.fill: parent
-        spacing: Theme.menuButtonGap
+        spacing: Menus.menuButtonGap
 
         RowLayout {
             Layout.fillWidth: true
-            Layout.leftMargin: Theme.leftMargin
-            Layout.rightMargin: Theme.rightMargin
+            Layout.leftMargin: Bar.leftMargin
+            Layout.rightMargin: Bar.rightMargin
 
             Text {
                 text: "Clipboard"
-                color: Theme.fg
-                font.family: Theme.font
-                font.pixelSize: Theme.fontSize + 4
+                color: Colors.fg
+                font.family: Appearance.font
+                font.pixelSize: Appearance.fontSize + 4
                 font.bold: true
             }
 
@@ -47,17 +49,17 @@ PopupMenu {
 
             Text {
                 text: ClipboardService.entries.length + (ClipboardService.entries.length === 1 ? " item" : " items")
-                color: Theme.fg
+                color: Colors.fg
                 opacity: 0.6
-                font.family: Theme.font
-                font.pixelSize: Theme.fontSize
+                font.family: Appearance.font
+                font.pixelSize: Appearance.fontSize
             }
         }
 
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: 1
-            color: Theme.fg
+            color: Colors.fg
             opacity: 0.15
         }
 
@@ -65,9 +67,12 @@ PopupMenu {
             id: list
             focus: true
             clip: true
-            implicitWidth: Theme.displayWidth / 2
-            implicitHeight: Math.min(contentHeight, Theme.displayHeight / 2)
-            spacing: Theme.menuButtonGap
+
+            readonly property var activeScreen: Quickshell.screens.find(screen => screen.name === menu.screen?.name) ?? Quickshell.screens[0]
+
+            implicitWidth: activeScreen.width / 2
+            implicitHeight: Math.min(contentHeight, activeScreen.height / 2)
+            spacing: Menus.menuButtonGap
             model: ClipboardService.entries
             keyNavigationWraps: true
             highlightMoveDuration: 0
@@ -91,20 +96,20 @@ PopupMenu {
                 required property string modelData
 
                 width: ListView.view.width
-                height: label.implicitHeight + label.font.pixelSize * Theme.menuButtonSpacingHeight / 16
-                radius: Theme.radius
-                color: ListView.isCurrentItem ? Theme.hovered : Theme.bg
+                height: label.implicitHeight + label.font.pixelSize * Menus.menuButtonSpacingHeight / 16
+                radius: Appearance.radius
+                color: ListView.isCurrentItem ? Colors.hovered : Colors.bg
 
                 Text {
                     id: label
                     anchors.fill: parent
-                    anchors.leftMargin: font.pixelSize * Theme.menuButtonSpacingWidth / 32
+                    anchors.leftMargin: font.pixelSize * Menus.menuButtonSpacingWidth / 32
                     anchors.rightMargin: anchors.leftMargin
                     verticalAlignment: Text.AlignVCenter
                     text: ClipboardService.label(button.modelData)
-                    color: Theme.fg
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fontSize + 4
+                    color: Colors.fg
+                    font.family: Appearance.font
+                    font.pixelSize: Appearance.fontSize + 4
                     elide: Text.ElideRight
                     maximumLineCount: 1
                 }

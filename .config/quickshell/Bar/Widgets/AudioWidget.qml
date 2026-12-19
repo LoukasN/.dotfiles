@@ -1,8 +1,9 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import "../../Services/"
 import "../../Common/"
+import "../../Services/"
+import "../../Settings/"
 
 Row {
     id: root
@@ -11,9 +12,9 @@ Row {
     Text {
         id: output
         text: AudioService.outputIcon + " " + AudioService.outputVolume + "%"
-        color: AudioService.outputMuted ? Theme.warning : Theme.fg
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+        color: AudioService.outputMuted ? Colors.warning : Colors.fg
+        font.family: Appearance.font
+        font.pixelSize: Appearance.fontSize
         font.weight: Font.Bold
         property real scrollAccum: 0
 
@@ -51,9 +52,9 @@ Row {
     Text {
         id: input
         text: " " + (AudioService.inputMuted ? "" : "")
-        color: AudioService.inputMuted ? Theme.warning : Theme.fg
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+        color: AudioService.inputMuted ? Colors.warning : Colors.fg
+        font.family: Appearance.font
+        font.pixelSize: Appearance.fontSize
         font.weight: Font.Bold
 
         MouseArea {

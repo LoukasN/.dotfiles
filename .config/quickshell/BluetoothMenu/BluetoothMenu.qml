@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../Common/"
 import "../Services/"
+import "../Settings/"
 
 PopupMenu {
     id: menu
@@ -48,22 +49,22 @@ PopupMenu {
         ColumnLayout {
             id: column
             anchors.centerIn: parent
-            spacing: Theme.menuButtonGap
+            spacing: Menus.menuButtonGap
 
             Rectangle {
                 Layout.fillWidth: true
-                implicitWidth: powerLabel.implicitWidth + powerLabel.font.pixelSize * Theme.menuButtonSpacingWidth / 16
-                implicitHeight: powerLabel.implicitHeight + powerLabel.font.pixelSize * Theme.menuButtonSpacingHeight / 16
-                radius: Theme.radius
-                color: focusedItem.focusedIndex === 0 ? Theme.hovered : powerMouse.containsMouse ? Theme.hovered : Theme.bg
+                implicitWidth: powerLabel.implicitWidth + powerLabel.font.pixelSize * Menus.menuButtonSpacingWidth / 16
+                implicitHeight: powerLabel.implicitHeight + powerLabel.font.pixelSize * Menus.menuButtonSpacingHeight / 16
+                radius: Appearance.radius
+                color: focusedItem.focusedIndex === 0 ? Colors.hovered : powerMouse.containsMouse ? Colors.hovered : Colors.bg
 
                 Text {
                     id: powerLabel
                     anchors.centerIn: parent
                     text: BluetoothService.powered ? "Disable Bluetooth" : "Enable Bluetooth"
-                    color: Theme.fg
-                    font.family: Theme.font
-                    font.pixelSize: Theme.fontSize + 4
+                    color: Colors.fg
+                    font.family: Appearance.font
+                    font.pixelSize: Appearance.fontSize + 4
                 }
                 MouseArea {
                     id: powerMouse
@@ -81,21 +82,21 @@ PopupMenu {
                     required property int index
                     required property var modelData
                     Layout.fillWidth: true
-                    implicitWidth: label.implicitWidth + label.font.pixelSize * Theme.menuButtonSpacingWidth / 16
-                    implicitHeight: label.implicitHeight + label.font.pixelSize * Theme.menuButtonSpacingHeight / 16
-                    radius: Theme.radius
-                    color: (index + 1) === focusedItem.focusedIndex ? Theme.hovered : mouseArea.containsMouse ? Theme.hovered : Theme.bg
+                    implicitWidth: label.implicitWidth + label.font.pixelSize * Menus.menuButtonSpacingWidth / 16
+                    implicitHeight: label.implicitHeight + label.font.pixelSize * Menus.menuButtonSpacingHeight / 16
+                    radius: Appearance.radius
+                    color: (index + 1) === focusedItem.focusedIndex ? Colors.hovered : mouseArea.containsMouse ? Colors.hovered : Colors.bg
 
                     Text {
                         id: label
                         anchors.centerIn: parent
                         text: parent.modelData.name + (parent.modelData.connected ? " ✓" : "")
-                        color: parent.modelData.connected ? Theme.specialAccent : Theme.fg
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fontSize + 4
+                        color: parent.modelData.connected ? Colors.specialAccent : Colors.fg
+                        font.family: Appearance.font
+                        font.pixelSize: Appearance.fontSize + 4
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap
-                        width: parent.width + Theme.menuButtonSpacingWidth
+                        width: parent.width + Menus.menuButtonSpacingWidth
                     }
 
                     MouseArea {

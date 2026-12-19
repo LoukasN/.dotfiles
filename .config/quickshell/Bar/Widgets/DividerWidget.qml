@@ -1,13 +1,13 @@
 import QtQuick
-import "../../Services/"
+import "../../Settings/"
 
 Text {
     text: "│"
-    color: Theme.fg
-    font.family: Theme.font
-    font.pixelSize: Theme.fontSize * 0.8
+    color: Colors.fg
+    font.family: Appearance.font
+    font.pixelSize: Appearance.fontSize * 0.8
     font.weight: Font.Bold
     opacity: 0.6
-    leftPadding: Theme.dividerSidesPadding
-    rightPadding: Theme.dividerSidesPadding
+    leftPadding: Bar.dividerSidesPadding
+    rightPadding: Bar.dividerSidesPadding
 }

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import "../../Common/"
 import "../../Services/"
+import "../../Settings/"
 
 Item {
     id: root
@@ -13,9 +14,9 @@ Item {
     Text {
         id: timeText
         text: TimeService.time
-        color: Theme.fg
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+        color: Colors.fg
+        font.family: Appearance.font
+        font.pixelSize: Appearance.fontSize
         font.weight: Font.Bold
     }
 

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell.Hyprland
 import "../../Services/"
+import "../../Settings/"
 
 RowLayout {
     id: root
@@ -21,31 +22,31 @@ RowLayout {
             property bool isActive: Hyprland.focusedWorkspace?.id === modelData.id
             property bool hovered: mouseArea.containsMouse
 
-            implicitWidth: Theme.buttonWidth
-            implicitHeight: Theme.barHeight
+            implicitWidth: Bar.buttonWidth
+            implicitHeight: Bar.barHeight
 
             Rectangle {
                 anchors.fill: parent
-                color: worskpaceButton.hovered ? Theme.hovered : Theme.bg
-                anchors.topMargin: Theme.barHeight * 0.1
-                anchors.bottomMargin: Theme.barHeight * 0.1
+                color: worskpaceButton.hovered ? Colors.hovered : Colors.barBg
+                anchors.topMargin: Bar.barHeight * 0.1
+                anchors.bottomMargin: Bar.barHeight * 0.1
             }
 
             Rectangle {
                 anchors.bottom: parent.bottom
                 anchors.horizontalCenter: parent.horizontalCenter
-                width: Theme.buttonWidth
-                height: Theme.barHeight * 0.1
-                color: Theme.specialAccent
+                width: Bar.buttonWidth
+                height: Bar.barHeight * 0.1
+                color: Colors.specialAccent
                 visible: worskpaceButton.isActive
             }
 
             Text {
                 anchors.centerIn: parent
                 text: worskpaceButton.modelData.id
-                color: Theme.fg
-                font.family: Theme.font
-                font.pixelSize: worskpaceButton.isActive ? Theme.fontSize + 1 : Theme.fontSize
+                color: Colors.fg
+                font.family: Appearance.font
+                font.pixelSize: worskpaceButton.isActive ? Appearance.fontSize + 1 : Appearance.fontSize
                 font.weight: Font.Bold
             }
 

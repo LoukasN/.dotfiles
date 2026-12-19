@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "../../Services/"
+import "../../Settings/"
 import "../../Common/"
 
 Item {
@@ -13,9 +14,9 @@ Item {
     Text {
         id: batteryText
         text: (BatteryService.isPluggedIn ? " " : "") + BatteryService.icon + "" + BatteryService.capacity + "%"
-        color: BatteryService.isCritical ? Theme.critical : BatteryService.isWarning ? Theme.warning : BatteryService.isPaused ? Theme.threshold : Theme.fg
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize
+        color: BatteryService.isCritical ? Colors.critical : BatteryService.isWarning ? Colors.warning : BatteryService.isPaused ? Colors.threshold : Colors.fg
+        font.family: Appearance.font
+        font.pixelSize: Appearance.fontSize
         font.weight: Font.Bold
     }
 

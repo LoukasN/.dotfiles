@@ -1,12 +1,13 @@
 import QtQuick
 import "../../Services/"
+import "../../Settings/"
 
 Text {
     visible: HyprlandService.activeWindowTitle !== "";
     text: HyprlandService.activeWindowTitle
-    color: Theme.fg
-    font.family: Theme.font
-    font.pixelSize: Theme.fontSize
+    color: Colors.fg
+    font.family: Appearance.font
+    font.pixelSize: Appearance.fontSize
     font.weight: Font.Bold
     elide: Text.ElideRight
     maximumLineCount: 1

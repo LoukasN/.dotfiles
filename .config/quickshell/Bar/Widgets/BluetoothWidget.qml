@@ -2,6 +2,7 @@ import Quickshell
 import Quickshell.Io
 import QtQuick
 import "../../Services/"
+import "../../Settings/"
 import "../../Common/"
 
 Item {
@@ -39,9 +40,9 @@ Item {
     Text {
         id: bluetooth
         text: "󰂯"
-        color: BluetoothService.powered ? Theme.fg : Theme.critical
-        font.family: Theme.font
-        font.pixelSize: Theme.fontSize + 3
+        color: BluetoothService.powered ? Colors.fg : Colors.critical
+        font.family: Appearance.font
+        font.pixelSize: Appearance.fontSize + 3
     }
 
     InfoPopup {

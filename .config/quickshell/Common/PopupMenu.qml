@@ -2,10 +2,12 @@ import Quickshell
 import Quickshell.Wayland
 import QtQuick
 import "../Services/"
+import "../Settings/"
 
 PanelWindow {
     id: root
     property bool centered: false
+    required property ShellScreen screen
     visible: false
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
@@ -41,16 +43,16 @@ PanelWindow {
             HyprlandService.fullscreenWindow;
             const isFullscreen = HyprlandService.isScreenFullscreen(root.screen);
             if (!BarState.visible || isFullscreen) {
-                Theme.topMargin;
+                Bar.topMargin;
             } else if (BarState.visible) {
-                Theme.topMargin + Theme.barHeight * 1.1;
+                Bar.topMargin + Bar.barHeight * 1.1;
             }
         }
-        anchors.rightMargin: Theme.rightMargin
-        implicitWidth: contentItem.implicitWidth + Theme.menuButtonSpacingWidth
-        implicitHeight: contentItem.implicitHeight + Theme.menuButtonSpacingHeight
-        radius: Theme.radius
-        color: Theme.bg
+        anchors.rightMargin: Bar.rightMargin
+        implicitWidth: contentItem.implicitWidth + Menus.menuButtonSpacingWidth
+        implicitHeight: contentItem.implicitHeight + Menus.menuButtonSpacingHeight
+        radius: Appearance.radius
+        color: Colors.bg
 
         MouseArea {
             anchors.fill: parent

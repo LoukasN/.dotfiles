@@ -2,7 +2,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import "../Common/"
-import "../Services/"
+import "../Settings/"
 
 PopupMenu {
     id: menu
@@ -30,7 +30,7 @@ PopupMenu {
 
         ColumnLayout {
             id: row
-            spacing: Theme.menuButtonGap
+            spacing: Menus.menuButtonGap
             Repeater {
                 id: repeater
                 model: [
@@ -60,21 +60,21 @@ PopupMenu {
                     id: button
                     required property int index
                     required property var modelData
-                    implicitWidth: label.implicitWidth + label.font.pixelSize * Theme.menuButtonSpacingWidth / 16
-                    implicitHeight: label.implicitHeight + label.font.pixelSize * Theme.menuButtonSpacingHeight / 16
-                    radius: Theme.radius
-                    color: index === focusedItem.focusedIndex ? Theme.hovered : mouseArea.containsMouse ? Theme.hovered : Theme.bg
+                    implicitWidth: label.implicitWidth + label.font.pixelSize * Menus.menuButtonSpacingWidth / 16
+                    implicitHeight: label.implicitHeight + label.font.pixelSize * Menus.menuButtonSpacingHeight / 16
+                    radius: Appearance.radius
+                    color: index === focusedItem.focusedIndex ? Colors.hovered : mouseArea.containsMouse ? Colors.hovered : Colors.bg
 
                     Text {
                         id: label
                         anchors.centerIn: parent
                         text: parent.modelData.label
-                        color: Theme.fg
-                        font.family: Theme.font
-                        font.pixelSize: Theme.fontSize + 4
+                        color: Colors.fg
+                        font.family: Appearance.font
+                        font.pixelSize: Appearance.fontSize + 4
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap
-                        width: parent.width + Theme.menuButtonSpacingWidth
+                        width: parent.width + Menus.menuButtonSpacingWidth
                     }
 
                     MouseArea {

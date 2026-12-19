@@ -1,0 +1,7 @@
+module Settings
+singleton Appearance Appearance.qml
+singleton Bar Bar.qml
+singleton Colors Colors.qml
+singleton Menus Menus.qml
+singleton Notifications Notifications.qml
+singleton Wallpapers Wallpapers.qml

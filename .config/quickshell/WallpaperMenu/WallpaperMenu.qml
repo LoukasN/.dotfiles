@@ -1,8 +1,9 @@
 import Quickshell.Io
 import QtQuick
 import QtQuick.Controls
-import "../Services/"
 import "../Common/"
+import "../Services/"
+import "../Settings/"
 
 PopupMenu {
     id: menu
@@ -34,7 +35,7 @@ PopupMenu {
         }
 
         function moveFocus(rowPosition, columnPosition) {
-            const columnCount = Theme.thumbnailColumns;
+            const columnCount = Wallpapers.thumbnailColumns;
             const rowCount = Math.ceil(count / columnCount);
             let row = Math.floor(focusedIndex / columnCount);
             let column = focusedIndex % columnCount;
@@ -48,10 +49,10 @@ PopupMenu {
 
         GridView {
             id: grid
-            cellWidth: Theme.thumbnailWidth + Theme.gridSpacingWidth
-            cellHeight: Theme.thumbnailHeight + Theme.gridSpacingHeight
-            implicitWidth: cellWidth * Theme.thumbnailColumns
-            implicitHeight: Math.min(cellHeight * Math.ceil(WallpaperService.wallpapers.length / Theme.thumbnailColumns), Theme.maxGridHeight)
+            cellWidth: Wallpapers.thumbnailWidth + Wallpapers.gridSpacingWidth
+            cellHeight: Wallpapers.thumbnailHeight + Wallpapers.gridSpacingHeight
+            implicitWidth: cellWidth * Wallpapers.thumbnailColumns
+            implicitHeight: Math.min(cellHeight * Math.ceil(WallpaperService.wallpapers.length / Wallpapers.thumbnailColumns), Wallpapers.maxGridHeight)
             clip: true
             model: WallpaperService.wallpapers
             ScrollBar.vertical: ScrollBar {
@@ -61,8 +62,8 @@ PopupMenu {
                 id: cell
                 required property var modelData
                 required property int index
-                width: Theme.thumbnailWidth
-                height: Theme.thumbnailHeight
+                width: Wallpapers.thumbnailWidth
+                height: Wallpapers.thumbnailHeight
 
                 Image {
                     anchors.fill: parent
@@ -76,9 +77,9 @@ PopupMenu {
                     border.width: 2
                     border.color: {
                         if (cell.index === focusItem.focusedIndex || mouseArea.containsMouse) {
-                            return Theme.accent;
+                            return Colors.accent;
                         } else if (cell.modelData === WallpaperService.current) {
-                            return Theme.specialAccent;
+                            return Colors.specialAccent;
                         } else {
                             return "transparent";
                         }

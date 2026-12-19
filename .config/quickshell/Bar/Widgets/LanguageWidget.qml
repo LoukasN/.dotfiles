@@ -1,11 +1,12 @@
 import QtQuick
 import "../../Services/"
+import "../../Settings/"
 
 Text {
     text: (HyprlandService.keyboardLayouts[HyprlandService.layoutIndex] ?? "").toUpperCase()
-    color: Theme.fg
-    font.family: Theme.font
-    font.pixelSize: Theme.fontSize
+    color: Colors.fg
+    font.family: Appearance.font
+    font.pixelSize: Appearance.fontSize
     font.weight: Font.Bold
 
     MouseArea {

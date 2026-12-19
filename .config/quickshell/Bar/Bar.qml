@@ -6,6 +6,7 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 import "../Services/"
+import "../Settings/"
 import "./Widgets/"
 
 Scope {
@@ -32,7 +33,7 @@ Scope {
             visible: ready && BarState.visible
 
             Timer {
-                interval: 500
+                interval: 100
                 running: true
                 onTriggered: panelWindow.ready = true
             }
@@ -44,22 +45,22 @@ Scope {
             }
 
             margins {
-                top: Theme.topMargin
-                left: Theme.leftMargin
-                right: Theme.rightMargin
+                top: Bar.topMargin
+                left: Bar.leftMargin
+                right: Bar.rightMargin
             }
 
-            implicitHeight: Theme.barHeight
-            color: Theme.barBg
+            implicitHeight: Bar.barHeight
+            color: Colors.barBg
 
             RowLayout {
                 anchors.fill: parent
 
                 Rectangle {
-                    implicitHeight: Theme.barHeight
-                    implicitWidth: leftRow.implicitWidth + Theme.barPadding
-                    color: Theme.bg
-                    radius: Theme.radius
+                    implicitHeight: Bar.barHeight
+                    implicitWidth: leftRow.implicitWidth + Bar.barPadding
+                    color: Colors.bg
+                    radius: Appearance.radius
 
                     RowLayout {
                         id: leftRow
@@ -73,7 +74,7 @@ Scope {
                             id: windowTitle
                             Layout.leftMargin: windowTitle.text === "" ? 0 : 8
                             Layout.rightMargin: windowTitle.text === "" ? 0 : 8
-                            Layout.maximumWidth: Theme.maxTitleWidth
+                            Layout.maximumWidth: Bar.maxTitleWidth
                         }
                     }
                 }
@@ -83,15 +84,15 @@ Scope {
                 }
 
                 Rectangle {
-                    color: Theme.bg
-                    radius: Theme.radius
-                    implicitHeight: Theme.barHeight
-                    implicitWidth: rightRow.implicitWidth + Theme.barPadding * 2
+                    color: Colors.bg
+                    radius: Appearance.radius
+                    implicitHeight: Bar.barHeight
+                    implicitWidth: rightRow.implicitWidth + Bar.barPadding * 2
 
                     RowLayout {
                         id: rightRow
                         anchors.centerIn: parent
-                        spacing: Theme.widgetSpacing
+                        spacing: Bar.widgetSpacing
 
                         BacklightWidget {
                             visible: BacklightService.hasBacklight

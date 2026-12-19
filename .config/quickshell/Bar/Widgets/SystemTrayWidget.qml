@@ -4,10 +4,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import "../../Services/"
+import "../../Settings/"
 
 Row {
     id: systemTray
-    spacing: Theme.systemTraySpacing
+    spacing: Bar.systemTraySpacing
 
     required property var parentWindow
     readonly property alias count: trayRepeater.count
@@ -18,15 +19,15 @@ Row {
         delegate: Rectangle {
             id: trayDelegate
             required property var modelData
-            implicitHeight: Theme.barHeight
-            implicitWidth: Theme.buttonWidth
-            color: Theme.bg
-            radius: Theme.radius
+            implicitHeight: Bar.barHeight
+            implicitWidth: Bar.buttonWidth
+            color: Colors.barBg
+            radius: Appearance.radius
 
             Image {
                 anchors.centerIn: parent
-                sourceSize.width: Theme.fontSize
-                sourceSize.height: Theme.fontSize
+                sourceSize.width: Appearance.fontSize
+                sourceSize.height: Appearance.fontSize
                 smooth: true
                 mipmap: true
                 source: trayDelegate.modelData.icon
@@ -47,7 +48,7 @@ Row {
                     if (mouse.button === Qt.RightButton) {
                         if (trayDelegate.modelData.hasMenu) {
                             const pos = trayDelegate.mapToItem(null, 0, 0);
-                            menuAnchor.anchor.rect = Qt.rect(pos.x, pos.y + Theme.barHeight * 1.1, trayDelegate.width, trayDelegate.height);
+                            menuAnchor.anchor.rect = Qt.rect(pos.x, pos.y + Bar.barHeight * 1.1, trayDelegate.width, trayDelegate.height);
                             menuAnchor.open();
                         } else
                             trayDelegate.modelData.secondaryActivate();
